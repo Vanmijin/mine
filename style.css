@@ -1,0 +1,227 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+    --bg-color: #0f0f13;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ea;
+    --neon-green: #39ff14;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 우주 느낌의 은은한 배경 그라데이션 */
+    background-image: radial-gradient(circle at top right, rgba(0, 243, 255, 0.1), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(255, 0, 234, 0.1), transparent 40%);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 50px;
+}
+
+.glow-text {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #fff;
+    /* 텍스트 네온 효과 */
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.date-picker-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(255, 0, 234, 0.2);
+}
+
+input[type="date"] {
+    background: transparent;
+    border: none;
+    color: var(--neon-cyan);
+    font-size: 1.2rem;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+/* 달력 아이콘 색상 반전 처리 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) drop-shadow(0 0 2px var(--neon-cyan));
+    cursor: pointer;
+}
+
+.school-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* 글래스모피즘(유리 느낌) 카드 디자인 */
+.school-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 학교별 테마 컬러 및 포인트 라인 */
+#card-yangsan { box-shadow: 0 8px 32px rgba(0, 243, 255, 0.05); border-top: 4px solid var(--neon-cyan); }
+#card-unam { box-shadow: 0 8px 32px rgba(255, 0, 234, 0.05); border-top: 4px solid var(--neon-pink); }
+#card-yongdu { box-shadow: 0 8px 32px rgba(57, 255, 20, 0.05); border-top: 4px solid var(--neon-green); }
+
+/* 호버 시 떠오르는 효과 */
+.school-card:hover {
+    transform: translateY(-10px);
+}
+#card-yangsan:hover { box-shadow: 0 15px 40px rgba(0, 243, 255, 0.2); }
+#card-unam:hover { box-shadow: 0 15px 40px rgba(255, 0, 234, 0.2); }
+#card-yongdu:hover { box-shadow: 0 15px 40px rgba(57, 255, 20, 0.2); }
+
+.card-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.crown {
+    font-size: 2rem;
+    display: none; /* 기본적으로 숨김 (1등에게만 보임) */
+    filter: drop-shadow(0 0 5px gold);
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.score-display {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+}
+
+/* 점수 숫자 네온 효과 */
+#card-yangsan .score { color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); }
+#card-unam .score { color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink); }
+#card-yongdu .score { color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); }
+
+.max-score {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-left: 5px;
+}
+
+.menu-list {
+    background: transparent;
+    padding: 10px 0;
+    flex-grow: 1; /* 카드 높이 맞춤 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 금속 식판 이미지 배경 및 레이아웃 */
+.food-tray {
+    background-image: url('tray_bg.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1.5fr;
+    gap: 15px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.4);
+    width: 100%;
+    min-height: 220px;
+}
+
+/* 식판 파여있는 홈(칸) */
+.tray-hole {
+    background: rgba(0, 0, 0, 0.4); /* 어두운 네온 컨셉에 맞게 어두운 홈 */
+    border-radius: 15px;
+    box-shadow: inset 5px 5px 15px rgba(0,0,0,0.8), inset -2px -2px 5px rgba(255,255,255,0.1);
+    padding: 5px; /* 이미지가 꽉 차도록 패딩 최소화 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    word-break: keep-all;
+    overflow: hidden; /* 호버 시 이미지가 홈 밖으로 나가지 않게 */
+}
+
+/* 칸 내부에 들어갈 음식 사진 */
+.food-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.food-image:hover {
+    transform: scale(1.15); /* 마우스 올렸을 때 사진이 살짝 커짐 */
+}
+
+/* 칸 배치 (위쪽 3칸: 반찬/디저트, 아래쪽 2칸: 밥과 국) */
+.hole-1 { grid-column: 1 / 2; grid-row: 1 / 2; }
+.hole-2 { grid-column: 2 / 3; grid-row: 1 / 2; }
+.hole-3 { grid-column: 3 / 4; grid-row: 1 / 2; }
+.hole-4 { grid-column: 1 / 3; grid-row: 2 / 3; font-size: 1.1rem; } /* 밥 칸 (크게) */
+.hole-5 { grid-column: 3 / 4; grid-row: 2 / 3; } /* 국 칸 */
+

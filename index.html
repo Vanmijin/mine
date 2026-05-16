@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광주 중학교 급식 평가단 🍽️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glow-text">✨ 급식 배틀: 광주 중학교 편 ✨</h1>
+            <p>오늘의 1등 급식은 어디일까? 😋</p>
+            <div class="date-picker-wrapper">
+                <label for="date-picker">📅 날짜 선택:</label>
+                <input type="date" id="date-picker">
+            </div>
+        </header>
+
+        <main class="school-grid">
+            <!-- 양산중학교 -->
+            <div class="school-card" id="card-yangsan">
+                <div class="card-header">
+                    <h2>양산중학교</h2>
+                    <span class="crown" id="crown-yangsan">👑</span>
+                </div>
+                <div class="score-display">
+                    <span class="score" id="score-yangsan">0</span><span class="max-score">/100</span>
+                </div>
+                <div class="menu-list" id="menu-yangsan">
+                    날짜를 선택하면 메뉴가 나타납니다.
+                </div>
+            </div>
+
+            <!-- 운암중학교 -->
+            <div class="school-card" id="card-unam">
+                <div class="card-header">
+                    <h2>운암중학교</h2>
+                    <span class="crown" id="crown-unam">👑</span>
+                </div>
+                <div class="score-display">
+                    <span class="score" id="score-unam">0</span><span class="max-score">/100</span>
+                </div>
+                <div class="menu-list" id="menu-unam">
+                    날짜를 선택하면 메뉴가 나타납니다.
+                </div>
+            </div>
+
+            <!-- 용두중학교 -->
+            <div class="school-card" id="card-yongdu">
+                <div class="card-header">
+                    <h2>용두중학교</h2>
+                    <span class="crown" id="crown-yongdu">👑</span>
+                </div>
+                <div class="score-display">
+                    <span class="score" id="score-yongdu">0</span><span class="max-score">/100</span>
+                </div>
+                <div class="menu-list" id="menu-yongdu">
+                    날짜를 선택하면 메뉴가 나타납니다.
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
